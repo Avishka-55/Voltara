@@ -35,12 +35,13 @@ jobs:
 
       - name: Build signed APK
         env:
-          ANDROID_JAR: ${{ env.ANDROID_HOME }}/platforms/android-34/android.jar
-          BUILD_TOOLS: ${{ env.ANDROID_HOME }}/build-tools/34.0.0
           KEYSTORE: ${{ runner.temp }}/voltara.keystore
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASS: ${{ secrets.KEY_PASS }}
-        run: ./build.sh
+        run: |
+          export ANDROID_JAR="$ANDROID_HOME/platforms/android-34/android.jar"
+          export BUILD_TOOLS="$ANDROID_HOME/build-tools/34.0.0"
+          ./build.sh
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
